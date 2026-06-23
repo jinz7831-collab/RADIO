@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tibetano FM | En Vivo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos Globales - Estilo Exclusivo, Minimalista y de Alta Gama */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            /* Imagen de fondo mística inspirada en la cultura tibetana con un tinte oscuro elegante */
+            background: linear-gradient(rgba(5, 5, 5, 0.75), rgba(10, 10, 10, 0.85)), 
+                        url('https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1600&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        header {
+            width: 100%;
+            padding: 60px 20px 20px 20px;
+            text-align: center;
+        }
+
+        .logo h1 {
+            font-size: 3rem;
+            font-weight: 200;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ebd197 0%, #b38924 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .logo h1 strong {
+            font-weight: 700;
+            letter-spacing: 12px;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: #cccccc;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Contenedor Principal del Reproductor */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .player-card {
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.6) 0%, rgba(5, 5, 5, 0.75) 100%);
+            border: 1px solid rgba(235, 209, 151, 0.25);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 30px;
+            padding: 60px 50px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9);
+            transition: all 0.5s cubic-bezier(0.15, 0.85, 0.35, 1);
+        }
+
+        .player-card:hover {
+            border-color: rgba(235, 209, 151, 0.45);
+            box-shadow: 0 40px 110px rgba(179, 137, 36, 0.08);
+            transform: translateY(-4px);
+        }
+
+        /* Estado En Vivo */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(179, 137, 36, 0.15);
+            border: 1px solid rgba(235, 209, 151, 0.5);
+            color: #ebd197;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .status-badge .dot {
+            width: 6px;
+            height: 6px;
+            background-color: #ebd197;
+            border-radius: 50%;
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        /* Información de la Emisión */
+        .track-info h2 {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #ffffff;
+            margin-bottom: 45px;
+            letter-spacing: 2px;
+            line-height: 1.6;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Controles de Audio */
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 45px;
+        }
+
+        .btn-play {
+            background: #ffffff;
+            border: none;
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.15, 0.85, 0.35, 1);
+        }
+
+        .btn-play:hover {
+            transform: scale(1.08);
+            background: #ebd197;
+            box-shadow: 0 20px 40px rgba(179, 137, 36, 0.35);
+        }
+
+        /* Iconos SVG Internos */
+        .btn-play svg {
+            width: 28px;
+            height: 28px;
+            fill: #050505;
+            transition: all 0.3s ease;
+        }
+
+        .pause-icon {
+            display: none;
+        }
+
+        /* Control de Deslizador de Volumen */
+        .volume-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        .volume-container svg {
+            width: 18px;
+            height: 18px;
+            fill: #aaaaaa;
+            transition: fill 0.3s ease;
+        }
+
+        .player-card:hover .volume-container svg {
+            fill: #ebd197;
+        }
+
+        .volume-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ebd197;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .volume-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.4);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #888888;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Animación del indicador En Vivo */
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.4; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.4; }
+        }
+
+        @media (max-width: 480px) {
+            .player-card { padding: 50px 30px; }
+            .logo h1 { font-size: 2.2rem; letter-spacing: 8px; }
+            .logo h1 strong { letter-spacing: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>TIBETANO <strong>FM</strong></h1>
+            <p>Señal Premium En Vivo</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="player-card">
+            <div class="status-badge">
+                <span class="dot"></span>
+                Transmisión Oficial
+            </div>
+
+            <div class="track-info">
+                <h2>Audio digital de alta fidelidad</h2>
+            </div>
+
+            <div class="controls">
+                <button class="btn-play" id="playBtn" onclick="togglePlay()">
+                    <!-- Icono de Play -->
+                    <svg class="play-icon" viewBox="0 0 24 24" id="playIcon">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <!-- Icono de Pause -->
+                    <svg class="pause-icon" viewBox="0 0 24 24" id="pauseIcon">
+                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="volume-container">
+                <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                <input type="range" class="volume-slider" id="volume" min="0" max="1" step="0.05" value="0.8" oninput="changeVolume(this.value)">
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 TIBETANO FM. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Enlace de transmisión verificado y activo -->
+    <audio id="radioStream" src="https://stream.zeno.fm/jnbjvqtrdqmuv" preload="none"></audio>
+
+    <script>
+        const audio = document.getElementById('radioStream');
+        const playIcon = document.getElementById('playIcon');
+        const pauseIcon = document.getElementById('pauseIcon');
+
+        function togglePlay() {
+            if (audio.paused) {
+                const currentSrc = audio.src;
+                audio.src = '';
+                audio.src = currentSrc;
+                audio.load();
+                
+                audio.play();
+                playIcon.style.display = 'none';
+                pauseIcon.style.display = 'block';
+            } else {
+                audio.pause();
+                playIcon.style.display = 'block';
+                pauseIcon.style.display = 'none';
+            }
+        }
+
+        function changeVolume(value) {
+            audio.volume = value;
+        }
+
+        audio.volume = 0.8;
+    </script>
+</body>
+</html>
