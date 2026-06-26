@@ -19,8 +19,10 @@
         }
 
         body {
-            /* Fondo con textura de lujo: Gradiente profundo con matices de oro viejo */
-            background: radial-gradient(circle at 50% 0%, #1e1b15 0%, #09090b 70%, #020203 100%);
+            /* Imagen temática ecuatoriana estilizada combinada con gradiente de lujo */
+            background: linear-gradient(rgba(10, 10, 12, 0.85), rgba(5, 5, 7, 0.95)), 
+                        url('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?q=80&w=1200&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
             color: #f4f4f5;
             min-height: 100vh;
             display: flex;
@@ -28,7 +30,6 @@
             overflow-x: hidden;
         }
 
-        /* Línea superior con los colores sutiles de la bandera patria en tono mate elegante */
         body::before {
             content: '';
             position: fixed;
@@ -44,8 +45,8 @@
         /* Barra de Navegación Premium */
         header {
             width: 100%;
-            background: rgba(10, 10, 12, 0.75);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            background: rgba(10, 10, 12, 0.8);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
             backdrop-filter: blur(20px);
             position: sticky;
             top: 0;
@@ -56,7 +57,6 @@
             align-items: center;
         }
 
-        /* ANIMACIÓN DE ENTRADA DEL LOGO */
         .logo {
             animation: logoEntrada 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             opacity: 0;
@@ -67,12 +67,11 @@
             font-weight: 900;
             letter-spacing: 3px;
             text-transform: uppercase;
-            background: linear-gradient(135deg, #f3ec78, #af1515);
             background: linear-gradient(135deg, #ffe066 0%, #d4af37 50%, #f59e0b 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: inline-block;
-            text-shadow: 0 0 30px rgba(212, 175, 55, 0.1);
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
         }
 
         .logo p {
@@ -121,7 +120,7 @@
             color: #d4af37;
         }
 
-        /* Contenedor de Estructura Multi-Sección */
+        /* Contenedor de Estructura Principal */
         .web-container {
             max-width: 1250px;
             width: 100%;
@@ -135,8 +134,8 @@
 
         /* SECCIÓN PRINCIPAL: El Arte Visual del Reproductor */
         .main-broadcast {
-            background: linear-gradient(145deg, rgba(20, 20, 25, 0.7) 0%, rgba(10, 10, 12, 0.9) 100%);
-            border: 1px solid rgba(212, 175, 55, 0.1);
+            background: linear-gradient(145deg, rgba(15, 15, 20, 0.85) 0%, rgba(5, 5, 8, 0.95) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.15);
             border-radius: 24px;
             padding: 50px;
             display: flex;
@@ -144,19 +143,20 @@
             justify-content: center;
             align-items: center;
             position: relative;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.7);
             scroll-margin-top: 140px;
-            overflow: hidden;
         }
 
-        /* Elemento de Arte Abstracto/Imagen Elegante Interna */
+        /* Arte Enmarcado de los Andes Orientados al Audio */
         .station-art-cover {
             width: 260px;
             height: 260px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(20,20,25,0.2) 30%, rgba(212, 175, 55, 0.15) 70%, rgba(0,0,0,0.8) 100%);
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?q=80&w=400&auto=format&fit=crop');
+            background-size: cover;
             border: 4px solid #1c1917;
-            box-shadow: 0 0 40px rgba(212, 175, 55, 0.15), 0 20px 40px rgba(0,0,0,0.5);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.2), 0 20px 40px rgba(0,0,0,0.6);
             margin-bottom: 40px;
             position: relative;
             display: flex;
@@ -167,20 +167,19 @@
         .station-art-cover::before {
             content: '';
             position: absolute;
-            width: 90%;
-            height: 90%;
+            width: 105%;
+            height: 105%;
             border-radius: 50%;
-            border: 1px dashed rgba(212, 175, 55, 0.3);
-            animation: rotarArte 25s linear infinite;
+            border: 1px dashed rgba(212, 175, 55, 0.4);
+            animation: rotarArte 30s linear infinite;
         }
 
-        /* Logo interno minimalista dorado dentro del círculo flotante */
         .inner-brand-symbol {
-            font-size: 4rem;
+            font-size: 4.5rem;
             font-weight: 900;
-            color: rgba(212, 175, 55, 0.4);
+            color: rgba(212, 175, 55, 0.75);
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
             user-select: none;
-            letter-spacing: -2px;
         }
 
         .live-indicator {
@@ -189,7 +188,7 @@
             left: 30px;
             display: flex;
             align-items: center;
-            background: rgba(140, 29, 29, 0.15);
+            background: rgba(140, 29, 29, 0.25);
             border: 1px solid #8c1d1d;
             color: #f87171;
             padding: 8px 18px;
@@ -230,18 +229,17 @@
             letter-spacing: 3px;
         }
 
-        /* Controles de Audio Estilo Consola Fina */
+        /* Controles de Consola */
         .audio-controls {
             display: flex;
             align-items: center;
             gap: 35px;
             width: 100%;
             max-width: 440px;
-            background: rgba(10, 10, 12, 0.8);
+            background: rgba(10, 10, 12, 0.9);
             padding: 22px 35px;
             border-radius: 100px;
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            border: 1px solid rgba(212, 175, 55, 0.3);
         }
 
         .btn-play {
@@ -256,13 +254,12 @@
             align-items: center;
             flex-shrink: 0;
             box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.3s ease;
         }
 
         .btn-play:hover {
             transform: scale(1.05);
             background: #ffe066;
-            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.5);
         }
 
         .btn-play svg {
@@ -304,11 +301,6 @@
             border-radius: 50%;
             background: #d4af37;
             cursor: pointer;
-            transition: transform 0.2s;
-        }
-
-        .volume-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.3);
         }
 
         /* BARRA LATERAL */
@@ -319,12 +311,11 @@
         }
 
         .panel-box {
-            background: linear-gradient(145deg, rgba(20, 20, 25, 0.6) 0%, rgba(10, 10, 12, 0.8) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: linear-gradient(145deg, rgba(15, 15, 20, 0.8) 0%, rgba(5, 5, 8, 0.9) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.1);
             border-radius: 20px;
             padding: 30px;
             scroll-margin-top: 140px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         }
 
         .panel-box h3 {
@@ -333,7 +324,7 @@
             letter-spacing: 2px;
             margin-bottom: 25px;
             color: #d4af37;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
             padding-bottom: 12px;
         }
 
@@ -342,18 +333,19 @@
             flex-direction: column;
             gap: 6px;
             padding: 16px 0;
-            border-bottom: 1px dashed rgba(212, 175, 55, 0.1);
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.15);
         }
 
         .show-item:last-child {
             border-bottom: none;
         }
 
-        .show-time {
-            font-size: 0.75rem;
-            color: #f59e0b;
+        .show-day {
+            font-size: 0.8rem;
+            color: #ffe066;
             font-weight: 700;
             letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         .show-title {
@@ -362,7 +354,6 @@
             color: #e4e4e7;
         }
 
-        /* Rejilla de Redes Dinámica */
         .social-grid {
             display: flex;
             flex-direction: column;
@@ -381,13 +372,8 @@
             font-weight: 700;
             letter-spacing: 1px;
             transition: all 0.3s ease;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
         }
 
-        /* Botones de WhatsApp Exclusivos */
         .social-btn.whatsapp-personal {
             border-color: #25d366;
             background: rgba(37, 211, 102, 0.03);
@@ -397,7 +383,6 @@
         .social-btn.whatsapp-personal:hover {
             background: #25d366;
             color: #0a0a0c;
-            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.15);
         }
 
         .social-btn.whatsapp-corporativo {
@@ -409,7 +394,6 @@
         .social-btn.whatsapp-corporativo:hover {
             background: #d4af37;
             color: #0a0a0c;
-            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.15);
         }
 
         .social-btn.disabled {
@@ -418,7 +402,66 @@
             pointer-events: none;
         }
 
-        /* Footer Corporativo Fino */
+        /* PANEL EDITABLE ADMINISTRATIVO INLINE */
+        #adminPanel {
+            display: none;
+            background: #111115;
+            border: 2px solid #d4af37;
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        #adminPanel h4 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .admin-row {
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .admin-row label {
+            font-size: 0.75rem;
+            color: #a1a1aa;
+            font-weight: 600;
+        }
+
+        .admin-row input {
+            background: #1f1f23;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 10px;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .admin-row input:focus {
+            border-color: #d4af37;
+        }
+
+        .btn-save {
+            background: #d4af37;
+            color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+
+        /* Footer */
         footer {
             background: #050507;
             border-top: 1px solid rgba(212, 175, 55, 0.1);
@@ -430,18 +473,24 @@
             text-transform: uppercase;
         }
 
-        /* ANIMACIONES CSS */
+        .admin-trigger {
+            background: none;
+            border: none;
+            color: #3f3f46;
+            cursor: pointer;
+            font-size: 0.7rem;
+            margin-top: 15px;
+            text-decoration: underline;
+        }
+
+        .admin-trigger:hover {
+            color: #d4af37;
+        }
+
+        /* KEYFRAMES */
         @keyframes logoEntrada {
-            0% {
-                transform: scale(0.95) translateY(-15px);
-                opacity: 0;
-                filter: blur(10px);
-            }
-            100% {
-                transform: scale(1) translateY(0);
-                opacity: 1;
-                filter: blur(0);
-            }
+            0% { transform: scale(0.95) translateY(-15px); opacity: 0; filter: blur(10px); }
+            100% { transform: scale(1) translateY(0); opacity: 1; filter: blur(0); }
         }
 
         @keyframes rotarArte {
@@ -455,26 +504,15 @@
             100% { transform: scale(0.9); opacity: 0.4; }
         }
 
-        /* Responsividad Avanzada */
         @media (max-width: 950px) {
-            .web-container {
-                grid-template-columns: 1fr;
-                gap: 35px;
-            }
-            header {
-                padding: 20px;
-                flex-direction: column;
-                gap: 20px;
-            }
-            .main-broadcast {
-                padding: 35px 20px;
-            }
+            .web-container { grid-template-columns: 1fr; gap: 35px; }
+            header { padding: 20px; flex-direction: column; gap: 20px; }
+            .main-broadcast { padding: 35px 20px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header Corporativo -->
     <header>
         <div class="logo">
             <h1>Tibetano <strong>FM</strong></h1>
@@ -487,19 +525,16 @@
         </ul>
     </header>
 
-    <!-- Contenedor Web Principal -->
     <div class="web-container">
         
-        <!-- Bloque Reproductor de Música Flotante -->
         <section class="main-broadcast" id="inicio">
             <div class="live-indicator">
                 <span class="pulse-dot"></span>
                 En Vivo
             </div>
 
-            <!-- Imagen Visual / Arte del Reproductor -->
             <div class="station-art-cover">
-                <div class="inner-brand-symbol">T</div>
+                <div class="inner-brand-symbol">🇪🇨</div>
             </div>
 
             <div class="station-info">
@@ -523,43 +558,58 @@
             </div>
         </section>
 
-        <!-- Barra Lateral con Contenido de Programación e Interacción -->
         <aside class="sidebar">
             
-            <!-- Panel Agenda Oficial -->
             <div class="panel-box" id="programacion">
                 <h3>Agenda de Emisión</h3>
                 <div class="show-item">
-                    <span class="show-time">Sábado, Domingo y Lunes</span>
-                    <span class="show-title">Música Continua (24 Horas Sin Cortes)</span>
+                    <span class="show-day">Lunes, Sábado y Domingo</span>
+                    <span class="show-title" id="txtFin">Música Continua (24 Horas Sin Cortes)</span>
                 </div>
                 <div class="show-item">
-                    <span class="show-time">Martes a Viernes (08:00 AM)</span>
-                    <span class="show-title">Resumen de Noticias Nacionales</span>
+                    <span class="show-day">Martes a Viernes (Mañana)</span>
+                    <span class="show-title" id="txtMartesM">Resumen de Noticias Nacionales (08:00 AM)</span>
                 </div>
                 <div class="show-item">
-                    <span class="show-time">Martes a Viernes (Tarde)</span>
-                    <span class="show-title">Informativo de Noticias Generales</span>
+                    <span class="show-day">Martes a Viernes (Tarde)</span>
+                    <span class="show-title" id="txtMartesT">Informativo de Noticias Generales</span>
                 </div>
                 <div class="show-item">
-                    <span class="show-time">Martes a Viernes (Intermedio)</span>
-                    <span class="show-title">Música a Pedido (Bloques Interactivos)</span>
+                    <span class="show-day">Martes a Viernes (Intermedio)</span>
+                    <span class="show-title" id="txtMartesI">Música a Pedido (Bloques Interactivos)</span>
+                </div>
+
+                <div id="adminPanel">
+                    <h4>Panel Joan (Modificar Agenda)</h4>
+                    <div class="admin-row">
+                        <label>Lunes, Sábado y Domingo:</label>
+                        <input type="text" id="inputFin" value="Música Continua (24 Horas Sin Cortes)">
+                    </div>
+                    <div class="admin-row">
+                        <label>Martes a Viernes (Mañana):</label>
+                        <input type="text" id="inputMartesM" value="Resumen de Noticias Nacionales (08:00 AM)">
+                    </div>
+                    <div class="admin-row">
+                        <label>Martes a Viernes (Tarde):</label>
+                        <input type="text" id="inputMartesT" value="Informativo de Noticias Generales">
+                    </div>
+                    <div class="admin-row">
+                        <label>Martes a Viernes (Intermedio):</label>
+                        <input type="text" id="inputMartesI" value="Música a Pedido (Bloques Interactivos)">
+                    </div>
+                    <button class="btn-save" onclick="saveProgramacion()">Guardar Cambios</button>
                 </div>
             </div>
 
-            <!-- Panel Doble de Contacto Directo Vía WhatsApp -->
             <div class="panel-box" id="contacto">
                 <h3>Canales de Atención</h3>
                 <div class="social-grid">
-                    <!-- WhatsApp Personal Directo para Música a Pedido -->
                     <a href="https://wa.me/593959574247" target="_blank" class="social-btn whatsapp-personal">
                         Línea Directa (Pedidos)
                     </a>
-                    <!-- WhatsApp Corporativo de Tibetano FM para Publicidad e Información -->
-                    <a href="https://wa.me/593981431392" target="_blank" class="social-btn whatsapp-corporativo">
+                    <a href="https://wa.me/593981543139" target="_blank" class="social-btn whatsapp-corporativo">
                         Cabina Tibetano (Publicidad)
                     </a>
-                    
                     <a href="#" class="social-btn disabled">Facebook</a>
                     <a href="#" class="social-btn disabled">Instagram</a>
                 </div>
@@ -569,12 +619,11 @@
 
     </div>
 
-    <!-- Footer de la Marca -->
     <footer>
         <p>&copy; 2026 TIBETANO FM | Radiodifusión Digital desde Ecuador. Todos los derechos reservados.</p>
+        <button class="admin-trigger" onclick="loginAdmin()">Acceso Joan</button>
     </footer>
 
-    <!-- Elemento del Flujo de Audio Stream Oficial -->
     <audio id="radioStream" src="https://stream.zenomedia.com/jnbjvqtrdqmuv" preload="auto" autoplay></audio>
 
     <script>
@@ -585,42 +634,78 @@
         window.addEventListener('DOMContentLoaded', () => {
             audio.volume = 0.8;
             let playPromise = audio.play();
-            
             if (playPromise !== undefined) {
                 playPromise.then(_ => {
                     playIcon.style.display = 'none';
                     pauseIcon.style.display = 'block';
-                }).catch(error => {
-                    console.log("Autoplay controlado por el navegador. Interacción requerida.");
-                });
+                }).catch(e => console.log("Autoplay en espera."));
+            }
+            
+            // Cargar datos almacenados localmente si existen
+            if(localStorage.getItem('prog_fin')) {
+                document.getElementById('txtFin').innerText = localStorage.getItem('prog_fin');
+                document.getElementById('txtMartesM').innerText = localStorage.getItem('prog_mm');
+                document.getElementById('txtMartesT').innerText = localStorage.getItem('prog_mt');
+                document.getElementById('txtMartesI').innerText = localStorage.getItem('prog_mi');
+                
+                document.getElementById('inputFin').value = localStorage.getItem('prog_fin');
+                document.getElementById('inputMartesM').value = localStorage.getItem('prog_mm');
+                document.getElementById('inputMartesT').value = localStorage.getItem('prog_mt');
+                document.getElementById('inputMartesI').value = localStorage.getItem('prog_mi');
             }
         });
 
         function togglePlay() {
             if (audio.paused) {
                 const currentSrc = audio.src;
-                audio.src = '';
-                audio.src = currentSrc;
-                audio.load();
-                
+                audio.src = ''; audio.src = currentSrc; audio.load();
                 audio.play();
-                playIcon.style.display = 'none';
-                pauseIcon.style.display = 'block';
+                playIcon.style.display = 'none'; pauseIcon.style.display = 'block';
             } else {
                 audio.pause();
-                playIcon.style.display = 'block';
-                pauseIcon.style.display = 'none';
+                playIcon.style.display = 'block'; pauseIcon.style.display = 'none';
             }
         }
 
-        function changeVolume(value) {
-            audio.volume = value;
-        }
-
+        function changeVolume(value) { audio.volume = value; }
         function setActive(element) {
             const links = document.querySelectorAll('.nav-links a');
             links.forEach(link => link.classList.remove('active'));
             element.classList.add('active');
+        }
+
+        // SISTEMA DE CONTROL DE PERFIL DE JOAN
+        function loginAdmin() {
+            const pass = prompt("Ingresa la contraseña de Administrador (Joan):");
+            if (pass === "2001") {
+                alert("Acceso Autorizado. El editor se ha habilitado en la barra de Programación.");
+                document.getElementById('adminPanel').style.display = 'block';
+                window.location.hash = 'programacion';
+            } else {
+                alert("Contraseña incorrecta.");
+            }
+        }
+
+        function saveProgramacion() {
+            const fin = document.getElementById('inputFin').value;
+            const mm = document.getElementById('inputMartesM').value;
+            const mt = document.getElementById('inputMartesT').value;
+            const mi = document.getElementById('inputMartesI').value;
+
+            // Guardado persistente local
+            localStorage.setItem('prog_fin', fin);
+            localStorage.setItem('prog_mm', mm);
+            localStorage.setItem('prog_mt', mt);
+            localStorage.setItem('prog_mi', mi);
+
+            // Reflejar cambios visuales inmediatos
+            document.getElementById('txtFin').innerText = fin;
+            document.getElementById('txtMartesM').innerText = mm;
+            document.getElementById('txtMartesT').innerText = mt;
+            document.getElementById('txtMartesI').innerText = mi;
+
+            alert("Programación actualizada correctamente de forma local.");
+            document.getElementById('adminPanel').style.display = 'none';
         }
     </script>
 </body>
